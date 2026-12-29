@@ -1,0 +1,73 @@
+.sidebar-container {
+    background-color: #f3f3f3;
+}
+
+
+.dashboard-header {
+    background-color: #d2d7d97a;
+    height: 10vh;
+    padding: 0px 8px;
+}
+
+.dashboard-outer {
+    height: 90vh;
+    overflow-y: auto;
+}
+
+
+
+.upload-file-label {
+    color: blueviolet;
+    background-color: rgb(232, 230, 248);
+    font-family: Arial, sans-serif;
+    border-radius: 5px;
+    border: 1px dotted blueviolet;
+    cursor: pointer;
+
+    /* Bootstrap classes: ps-5 pe-5 pt-4 pb-4 */
+    padding-left: 3rem;
+    padding-right: 3rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+
+    display: inline-block;
+}
+
+.upload-image-preview {
+    border: 1px solid #000000;
+    padding: 2px;
+    border-radius: 9px;
+    min-width: 507px;
+}
+
+
+@media (max-width: 768px) {
+    .sidebar:not(.sidebar-end):not(.show) {
+        margin-inline-start: unset;
+        position: absolute;
+    }
+}
+
+.old-image-wrapper {
+    position: relative;
+}
+
+.old-image-wrapper .delete-icon {
+    position: absolute;
+    left: 88%;
+    top: 3%;
+}
+
+@media(max-width:768px) {
+    .old-image-wrapper .delete-icon {
+        position: absolute;
+        left: 81%;
+        top: 4%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .sidebar:not(.sidebar-end):not(.show) {
+        margin-inline-start: unset;
+    }
+}

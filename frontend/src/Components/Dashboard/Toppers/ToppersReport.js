@@ -1,0 +1,155 @@
+import React, { useEffect, useState } from "react";
+import { apiCallMethod, getApiCallMethod } from "../../HelpingTools/ApiMethods";
+import { useDispatch, useSelector } from "react-redux";
+import { getToppersDetails, getToppersList } from "../../redux/action";
+import { Col, Container, Modal, Row } from "react-bootstrap";
+
+import { styled } from '@mui/material/styles';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import { Button } from "@mui/material";
+import { BiPencil, BiTrash } from "react-icons/bi";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import noImg from "../../Images/no-img.png"
+
+
+const ToppersReport = () => {
+
+    const [getDataList, setGetDataList] = useState();
+    const navigate = useNavigate();
+    const [searchParems, setSearchParems] = useSearchParams();
+    const [loadData, setLoadData] = useState(1);
+    const [show, setShow] = useState(false);
+    const handleClose = () => setShow(false);
+    const [resultMessage, setResultMessage] = useState();
+    const dispatch = useDispatch();
+    const { toppersDetailsArray, toppersListArray } = useSelector((state) => state.mainReducer);
+
+
+    useEffect(() => {
+        if (toppersListArray?.data?.length) {
+            setGetDataList(toppersListArray.data);
+        } else {
+            dispatch(getToppersList());
+        }
+    }, [dispatch, toppersListArray]);
+
+
+
+
+    const StyledTableCell = styled(TableCell)(({ theme }) => ({
+        [`&.${tableCellClasses.head}`]: {
+            backgroundColor: theme.palette.common.black,
+            color: theme.palette.common.white,
+        },
+        [`&.${tableCellClasses.body}`]: {
+            fontSize: 14,
+        },
+    }));
+
+    const StyledTableRow = styled(TableRow)(({ theme }) => ({
+        '&:nth-of-type(odd)': {
+            backgroundColor: theme.palette.action.hover,
+        },
+        // hide last border
+        '&:last-child td, &:last-child th': {
+            border: 0,
+        },
+    }));
+
+
+
+
+
+    const handleDelete = async (id) => {
+        const result = await getApiCallMethod("delete-toppers", { id: id });
+        if (result.error === false) {
+            setResultMessage(result.message);
+            setShow(true);
+            dispatch(getToppersList());
+        }
+    }
+
+    return (
+
+        <>
+
+            <Modal show={show} onHide={handleClose}>
+                <Modal.Header closeButton>
+                    <Modal.Title>Topper</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>{resultMessage}</Modal.Body>
+                <Modal.Footer>
+                    <Button variant="contained" color="success" onClick={handleClose}>
+                        Close
+                    </Button>
+                </Modal.Footer>
+            </Modal>
+
+            <Container className="mt-3">
+
+                <Row>
+                    <Col>
+                        <h5>Toppers Report</h5>
+                    </Col>
+                </Row>
+
+                <Row className="mt-2">
+                    <Col>
+
+                        <TableContainer component={Paper}>
+                            <Table sx={{ minWidth: 880 }} aria-label="customized table">
+                                <TableHead>
+                                    <TableRow>
+                                        <StyledTableCell>S. No.</StyledTableCell>
+                                        <StyledTableCell align="right">Name</StyledTableCell>
+                                        <StyledTableCell align="right">Class</StyledTableCell>
+                                        <StyledTableCell align="right">Marks</StyledTableCell>
+                                        <StyledTableCell align="right">Image</StyledTableCell>
+                                        <StyledTableCell align="right">Action</StyledTableCell>
+
+                                    </TableRow>
+                                </TableHead>
+                                <TableBody>
+
+                                    {
+                                        Array.isArray(getDataList) && getDataList.map((data) => {
+                                            return (
+                                                <StyledTableRow key={data.id}>
+                                                    <StyledTableCell component="th" scope="row">
+                                                        {data.id}
+                                                    </StyledTableCell>
+                                                    <StyledTableCell scope="row">
+                                                        {data.name}
+                                                    </StyledTableCell>
+                                                    <StyledTableCell align="right">{data.class}</StyledTableCell>
+                                                    <StyledTableCell align="right">{data.marks}</StyledTableCell>
+                                                    <StyledTableCell align="right">
+                                                        <img style={{ height: "80px",width:"80px",objectFit:"cover" }} src={data.image || noImg} />
+                                                    </StyledTableCell>
+                                                    <StyledTableCell align="right">
+                                                        <Button variant="contained" onClick={() => handleDelete(data.id)} className="me-2" color="error" endIcon={<BiTrash />} >Delete</Button>
+                                                        <Button onClick={() => navigate(`/admin/create-toppers/?edit=${data.id}`)} variant="contained" color="warning" endIcon={<BiPencil />} >Update</Button>
+
+                                                    </StyledTableCell>
+                                                </StyledTableRow>
+                                            )
+                                        })
+                                    }
+                                </TableBody>
+                            </Table>
+                        </TableContainer>
+                    </Col>
+                </Row>
+            </Container>
+
+
+        </>
+    )
+}
+export default ToppersReport;
