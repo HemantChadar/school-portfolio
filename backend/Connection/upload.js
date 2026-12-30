@@ -1,6 +1,6 @@
 // const multer = require("multer");
 // const path = require("path");
- 
+
 // const storage = multer.diskStorage({
 //     destination: (req, file, cb) => {
 //         cb(null, path.join(__dirname, "../uploads"));
@@ -64,14 +64,13 @@ const storage = {
             },
             (error, result) => {
                 if (error) {
+                    console.log("Cloudinary error:", error.message || JSON.stringify(error));
+                    console.log("Cloud name:", process.env.CLOUDINARY_CLOUD_NAME);
+                    console.log("API Key hai kya:", !!process.env.CLOUDINARY_API_KEY);
+                    console.log("API Secret hai kya:", !!process.env.CLOUDINARY_API_SECRET);
                     return cb(error);
                 }
-                cb(null, {
-                    path: result.secure_url,
-                    filename: result.public_id,
-                    size: result.bytes
-                });
-            }
+                console.log("Photo Cloudinary par gayi:", result.secure_url);
         );
 
         file.stream.pipe(stream);
