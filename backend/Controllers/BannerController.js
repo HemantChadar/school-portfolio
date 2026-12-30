@@ -40,7 +40,7 @@ exports.getBanner = async (req, res) => {
 
 exports.updateBanner = async (req, res) => {
     let message = {}
-    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
+    const image = req.file ? req.file.path : null;
 
     const data = {
         image: image,

@@ -42,7 +42,7 @@ exports.getToppers = async (req, res) => {
 
 
 exports.updateToppers = async (req, res) => {
-    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
+    const image = req.file ? req.file.path : null;
 
     const data = {
         name: req.body?.name,

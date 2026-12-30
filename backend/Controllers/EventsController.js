@@ -41,7 +41,7 @@ exports.getEvent = async (req, res) => {
 
 
 exports.updateEvent = async (req, res) => {
-    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
+    const image = req.file ? req.file.path : null;
     const data = {
         title: req.body?.title,
         description: req.body?.description,

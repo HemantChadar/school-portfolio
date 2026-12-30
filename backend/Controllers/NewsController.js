@@ -42,7 +42,7 @@ exports.getNews = async (req, res) => {
 
 
 exports.updateNews = async (req, res) => { 
-    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
+    const image = req.file ? req.file.path : null;
     const data = {
         type: req.body?.type,
         title: req.body?.title,
