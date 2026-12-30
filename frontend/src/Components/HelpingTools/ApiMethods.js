@@ -5,7 +5,7 @@ import axios from "axios";
 
 
 
-const baseUrl = "http://localhost:5000/api/";
+const baseUrl = "https://school-portfolio-o6si.onrender.com/api/";
 
 const headers = {
     "Content-Type": "multipart/form-data"

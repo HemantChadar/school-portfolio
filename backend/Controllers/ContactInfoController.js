@@ -55,7 +55,7 @@ exports.getContactInfo = async (req, res) => {
 
 
 exports.updateContactInfo = async (req, res) => {
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         address: req.body?.address,
         city: req.body?.city,

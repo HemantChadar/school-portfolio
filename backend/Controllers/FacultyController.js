@@ -2,7 +2,7 @@ const { successMessage, errorMessage } = require("../Connection/helpingTools");
 const { CreateFaculty, getFacultyById, getFaculty, updateFaculty, deleteFaculty } = require("../Modals/FacultyModal");
 
 exports.CreateFaculty = async (req, res) => {
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
     const data = {
         name: req.body?.name,
         designation: req.body?.designation,
@@ -41,7 +41,7 @@ exports.getFaculty = async (req, res) => {
 
 
 exports.updateFaculty = async (req, res) => { 
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         name: req.body?.name,
         designation: req.body?.designation,

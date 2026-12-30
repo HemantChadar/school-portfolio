@@ -3,7 +3,7 @@ const { CreateSports, getSportsById, getSports, updateSports, deleteSports } = r
 
 
 exports.CreateSports = async (req, res) => {
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
 
     const data = {
         title: req.body?.title,
@@ -42,7 +42,7 @@ exports.getSports = async (req, res) => {
 
 
 exports.updateSports = async (req, res) => {
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         title: req.body?.title,
         description: req.body?.description,

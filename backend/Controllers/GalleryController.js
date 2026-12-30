@@ -2,7 +2,7 @@ const { successMessage, errorMessage } = require("../Connection/helpingTools");
 const { CreateGallery, getGalleryById, getGallery, updateGallery, deleteGallery } = require("../Modals/GalleryModal");
 
 exports.CreateGallery = async (req, res) => {
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
     const data = {
         image: image,
     }
@@ -40,7 +40,7 @@ exports.getGallery = async (req, res) => {
 
 exports.updateGallery = async (req, res) => {
     let message = {}
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
 
     const data = {
         image: image,

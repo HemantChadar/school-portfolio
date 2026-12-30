@@ -2,7 +2,7 @@ const { successMessage, errorMessage } = require("../Connection/helpingTools");
 const { CreateEvent, getEventById, getEvent, updateEvent, deleteEvent } = require("../Modals/EventsModal");
 
 exports.CreateEvent = async (req, res) => {
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
     const data = {
         title: req.body?.title,
         description: req.body?.description,
@@ -41,7 +41,7 @@ exports.getEvent = async (req, res) => {
 
 
 exports.updateEvent = async (req, res) => {
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         title: req.body?.title,
         description: req.body?.description,

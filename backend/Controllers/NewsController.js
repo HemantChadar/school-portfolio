@@ -2,7 +2,7 @@ const { errorMessage, successMessage } = require("../Connection/helpingTools");
 const { CreateNews, getNewsById, getNews, updateNews, deleteNews } = require("../Modals/NewsModal");
 
 exports.CreateNews = async (req, res) => {
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
 
     const data = {
         type: req.body?.type,
@@ -42,7 +42,7 @@ exports.getNews = async (req, res) => {
 
 
 exports.updateNews = async (req, res) => { 
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         type: req.body?.type,
         title: req.body?.title,

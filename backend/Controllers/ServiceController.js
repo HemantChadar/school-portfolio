@@ -3,7 +3,7 @@ const { CreateService, getServiceById, getService, updateService, deleteService 
 
 exports.CreateService = async (req, res) => {
     let message = {};
-    const image = req?.file ? `http://localhost:5000/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
 
     const data = {
         title: req.body?.title,
@@ -43,7 +43,7 @@ exports.getService = async (req, res) => {
 
 
 exports.updateService = async (req, res) => {
-    const image = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : null;
+    const image = req.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req.file.filename}` : null;
     const data = {
         title: req.body?.title,
         description: req.body?.description,

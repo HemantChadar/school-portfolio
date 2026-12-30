@@ -8,22 +8,22 @@ exports.CreateBrandData = async (req, res) => {
 
         const ourSchoolImage =
             req.files?.ourSchoolImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.ourSchoolImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourSchoolImage[0].filename}`
                 : null;
 
         const ourMitionImage =
             req.files?.ourMitionImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.ourMitionImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourMitionImage[0].filename}`
                 : null;
 
         const directorImage =
             req.files?.directorImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.directorImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.directorImage[0].filename}`
                 : null;
 
         const logo =
             req.files?.logo?.[0]
-                ? `http://localhost:5000/uploads/${req.files.logo[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.logo[0].filename}`
                 : null;
 
         const data = {
@@ -81,22 +81,22 @@ exports.updateBrandData = async (req, res) => {
 
         const ourSchoolImage =
             req.files?.ourSchoolImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.ourSchoolImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourSchoolImage[0].filename}`
                 : oldData?.ourSchoolImage;
 
         const ourMitionImage =
             req.files?.ourMitionImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.ourMitionImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourMitionImage[0].filename}`
                 : oldData?.ourMitionImage;
 
         const directorImage =
             req.files?.directorImage?.[0]
-                ? `http://localhost:5000/uploads/${req.files.directorImage[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.directorImage[0].filename}`
                 : oldData?.directorImage;
 
         const logo =
             req.files?.logo?.[0]
-                ? `http://localhost:5000/uploads/${req.files.logo[0].filename}`
+                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.logo[0].filename}`
                 : oldData?.logo;
 
         const data = {
