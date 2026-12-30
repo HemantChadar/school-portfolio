@@ -39,8 +39,6 @@
 // module.exports = upload;
 
 
-
-
 const multer = require("multer");
 const cloudinary = require("cloudinary").v2;
 
@@ -71,6 +69,12 @@ const storage = {
                     return cb(error);
                 }
                 console.log("Photo Cloudinary par gayi:", result.secure_url);
+                cb(null, {
+                    path: result.secure_url,
+                    filename: result.public_id,
+                    size: result.bytes
+                });
+            }
         );
 
         file.stream.pipe(stream);
