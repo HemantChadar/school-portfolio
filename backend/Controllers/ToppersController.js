@@ -2,7 +2,7 @@ const { successMessage, errorMessage } = require("../Connection/helpingTools");
 const { CreateToppers, getToppersById, getToppers, updateToppers, deleteToppers } = require("../Modals/ToppersModal");
 
 exports.CreateToppers = async (req, res) => {
-    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? req?.file?.path : null;
     const data = {
         name: req.body?.name,
         class: req.body?.class,

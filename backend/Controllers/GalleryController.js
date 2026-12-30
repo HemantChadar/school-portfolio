@@ -2,7 +2,7 @@ const { successMessage, errorMessage } = require("../Connection/helpingTools");
 const { CreateGallery, getGalleryById, getGallery, updateGallery, deleteGallery } = require("../Modals/GalleryModal");
 
 exports.CreateGallery = async (req, res) => {
-    const image = req?.file ? `https://school-portfolio-o6si.onrender.com/uploads/${req?.file?.filename}` : null;
+    const image = req?.file ? req?.file?.path : null;
     const data = {
         image: image,
     }
