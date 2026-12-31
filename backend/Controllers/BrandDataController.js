@@ -1,29 +1,28 @@
 const { errorMessage, successMessage } = require("../Connection/helpingTools");
 const { CreateBrandData, getBrandDataById, getBrandData, updateBrandData, deleteBrandData } = require("../Modals/BrandDataModal");
 
-
 exports.CreateBrandData = async (req, res) => {
 
     try {
 
         const ourSchoolImage =
             req.files?.ourSchoolImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourSchoolImage[0].filename}`
+                ? req.files.ourSchoolImage[0].path
                 : null;
 
         const ourMitionImage =
             req.files?.ourMitionImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourMitionImage[0].filename}`
+                ? req.files.ourMitionImage[0].path
                 : null;
 
         const directorImage =
             req.files?.directorImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.directorImage[0].filename}`
+                ? req.files.directorImage[0].path
                 : null;
 
         const logo =
             req.files?.logo?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.logo[0].filename}`
+                ? req.files.logo[0].path
                 : null;
 
         const data = {
@@ -52,9 +51,6 @@ exports.CreateBrandData = async (req, res) => {
     }
 };
 
-
-
-
 exports.getBrandData = async (req, res) => {
     try {
         if (req?.body?.id) {
@@ -72,8 +68,6 @@ exports.getBrandData = async (req, res) => {
     }
 }
 
-
-
 exports.updateBrandData = async (req, res) => {
     try {
 
@@ -81,22 +75,22 @@ exports.updateBrandData = async (req, res) => {
 
         const ourSchoolImage =
             req.files?.ourSchoolImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourSchoolImage[0].filename}`
+                ? req.files.ourSchoolImage[0].path
                 : oldData?.ourSchoolImage;
 
         const ourMitionImage =
             req.files?.ourMitionImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.ourMitionImage[0].filename}`
+                ? req.files.ourMitionImage[0].path
                 : oldData?.ourMitionImage;
 
         const directorImage =
             req.files?.directorImage?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.directorImage[0].filename}`
+                ? req.files.directorImage[0].path
                 : oldData?.directorImage;
 
         const logo =
             req.files?.logo?.[0]
-                ? `https://school-portfolio-o6si.onrender.com/uploads/${req.files.logo[0].filename}`
+                ? req.files.logo[0].path
                 : oldData?.logo;
 
         const data = {
@@ -125,9 +119,6 @@ exports.updateBrandData = async (req, res) => {
         res.status(500).json(errorMessage(error.sqlMessage))
     }
 };
-
-
-
 
 exports.deleteBrandData = async (req, res) => {
     try {
